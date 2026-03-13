@@ -1,0 +1,8 @@
+#!/usr/bin/python3
+# coding: latin-1
+
+good_mes = "Use SHA-256 instead!"
+bad_mes = "MD5 is perfectly secure!"
+blob = """
+AAAAAAAAGYÈó×UŸÐÚ_¯{e«<o¸:®ÓuØ+Â?ÂC6Ñø¶âjÄ»îMÞêk^óÂ*^Ý$ˆ<eG‡µ·ÉÁiU(ÞÝnf,m•.þbHn¶ê=Gdž’à-Ã0H¦_ˆ¸Ïê§‰Â=ùC„{j¤ø‹ô65£á}Ä!sõ€†Ðd
+[

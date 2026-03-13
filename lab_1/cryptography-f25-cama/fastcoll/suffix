@@ -1,0 +1,6 @@
+"""
+from hashlib import sha256
+if sha256(blob.encode("latin-1")).hexdigest() == "8c70b765d4cde2d6995afbc57112225b3a13925f800cb49ae55f5bacd905ce9a":
+	print(good_mes)
+else:
+	print(bad_mes)

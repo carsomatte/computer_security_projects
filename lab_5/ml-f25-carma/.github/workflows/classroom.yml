@@ -1,0 +1,13 @@
+name: GitHub Classroom Workflow
+
+on: [push]
+
+jobs:
+  build:
+    name: Autograding
+    runs-on: [self-hosted, project5]
+    container:
+      image: ghcr.io/ecen4133/project5:latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: education/autograding@v1
